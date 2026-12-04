@@ -1,0 +1,454 @@
+index.htm
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Someone Special 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+
+    background: linear-gradient(
+        -45deg,
+        #ff8fab,
+        #ffc2d1,
+        #ffb3c6,
+        #f7a8d8
+    );
+
+    background-size: 400% 400%;
+    animation: backgroundMove 10s ease infinite;
+}
+
+@keyframes backgroundMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* KARTU */
+
+.card {
+    width: 88%;
+    max-width: 390px;
+    padding: 35px 23px;
+    text-align: center;
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(12px);
+
+    border: 2px solid rgba(255,255,255,0.7);
+
+    box-shadow: 0 15px 45px #b8326570;
+
+    animation: cardEnter 1.2s ease;
+    z-index: 5;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(100px) scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HATI */
+
+.big-heart {
+    font-size: 75px;
+    display: inline-block;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% {transform: scale(1);}
+    25% {transform: scale(1.2);}
+    50% {transform: scale(1);}
+    75% {transform: scale(1.15);}
+}
+
+h1 {
+    color: #e83e70;
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+p {
+    color: #a52e58;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* TOMBOL */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+    min-height: 60px;
+}
+
+button {
+    border: none;
+    padding: 14px 20px;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#yes {
+    color: white;
+    background: linear-gradient(45deg,#ff3d77,#ff75a5);
+    box-shadow: 0 5px 20px #ff3d7770;
+    transition: transform .3s;
+    animation: glow 2s infinite;
+}
+
+@keyframes glow {
+    0%,100% {box-shadow: 0 0 10px #ff3d77;}
+    50% {box-shadow: 0 0 25px #ff3d77;}
+}
+
+#no {
+    background: #f5dfe7;
+    color: #9e4564;
+    position: relative;
+}
+
+/* MUSIK */
+
+.music-btn {
+    margin-top: 25px;
+    background: #ffe0eb;
+    color: #db3972;
+}
+
+/* HATI TERBANG */
+
+.floating-heart {
+    position: fixed;
+    bottom: -50px;
+    animation: fly 7s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes fly {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(.5);
+        opacity: 0;
+    }
+
+    20% {opacity: 1;}
+
+    100% {
+        transform: translateY(-115vh) rotate(360deg) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* BINTANG */
+
+.sparkle {
+    position: fixed;
+    color: white;
+    animation: twinkle 2s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+    from {opacity: .2; transform: scale(.5);}
+    to {opacity: 1; transform: scale(1.5);}
+}
+
+/* HALAMAN SUKSES */
+
+#success {
+    display: none;
+}
+
+#success h1 {
+    animation: pop 1s ease;
+}
+
+@keyframes pop {
+    0% {transform: scale(0);}
+    70% {transform: scale(1.2);}
+    100% {transform: scale(1);}
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    z-index: 10;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN PERTAMA -->
+
+<div class="card" id="main">
+
+    <div class="big-heart">💗</div>
+
+    <h1>Hai, Nesa! 🌷</h1>
+
+    <p>
+        Ada sesuatu yang ingin aku katakan...
+        <br><br>
+
+        Aku mungkin bukan orang yang paling sempurna,
+        tetapi ada satu hal yang ingin aku sampaikan.
+        <br><br>
+
+        <b>Maukah kamu menjadi seseorang
+        yang spesial dalam hidupku?</b>
+    </p>
+
+    <div class="buttons">
+
+        <button id="yes" onclick="accepted()">
+            IYA, MAU ❤️
+        </button>
+
+        <button id="no">
+            ENGGAK 🙈
+        </button>
+
+    </div>
+
+    <button class="music-btn" onclick="toggleMusic()">
+        🎵 Putar Musik
+    </button>
+
+    <audio id="music" loop>
+        <source src="shape-of-my-heart.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+
+<!-- HALAMAN KEDUA -->
+
+<div class="card" id="success">
+
+    <div class="big-heart">💖</div>
+
+    <h1>YEAYYYY!!! 🥹</h1>
+
+    <p>
+        Nesa, terima kasih sudah memilih IYA!
+        <br><br>
+
+        Kamu tahu nggak?
+        <br>
+        Dari sekian banyak orang,
+        ada satu orang yang berhasil membuat
+        hari-hariku terasa lebih indah.
+        <br><br>
+
+        Dan orang itu adalah kamu. ❤️
+        <br><br>
+
+        <b>Semoga ini menjadi awal cerita
+        yang indah bagi kita. 🌷</b>
+    </p>
+
+    <div class="big-heart">💕</div>
+
+</div>
+
+
+<script>
+
+// TOMBOL ENGGA
+
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+
+let scale = 1;
+
+function moveNo() {
+
+    const maxX = window.innerWidth - no.offsetWidth - 15;
+    const maxY = window.innerHeight - no.offsetHeight - 15;
+
+    const x = Math.random() * Math.max(0, maxX);
+    const y = Math.random() * Math.max(0, maxY);
+
+    no.style.position = "fixed";
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+
+    scale += 0.15;
+
+    yes.style.transform = `scale(${Math.min(scale, 2.2)})`;
+}
+
+no.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNo();
+});
+
+no.addEventListener("mouseover", moveNo);
+
+
+// KETIKA IYA DIKLIK
+
+function accepted() {
+
+    document.getElementById("main").style.display = "none";
+
+    document.getElementById("success").style.display = "block";
+
+    createConfetti();
+}
+
+
+// ANIMASI HATI
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    const hearts = ["❤️","💗","💖","💕","💘","🌸"];
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 30) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 350);
+
+
+// BINTANG BERKELIP
+
+function createSparkle() {
+
+    const star = document.createElement("div");
+
+    star.className = "sparkle";
+
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+
+    star.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 3000);
+}
+
+setInterval(createSparkle, 600);
+
+
+// CONFETTI
+
+function createConfetti() {
+
+    const pieces = ["💗","❤️","✨","🌸","💕","🎉"];
+
+    for (let i = 0; i < 120; i++) {
+
+        const item = document.createElement("div");
+
+        item.className = "confetti";
+
+        item.innerHTML =
+            pieces[Math.floor(Math.random() * pieces.length)];
+
+        item.style.left = Math.random() * 100 + "vw";
+
+        item.style.animationDuration =
+            (2 + Math.random() * 4) + "s";
+
+        item.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 6500);
+    }
+}
+
+
+// MUSIK
+
+function toggleMusic() {
+
+    const music = document.getElementById("music");
+    const btn = document.querySelector(".music-btn");
+
+    if (music.paused) {
+
+        music.play().then(() => {
+            btn.innerHTML = "⏸ Pause Musik";
+        }).catch(() => {
+            alert("File musik belum tersedia!");
+        });
+
+    } else {
+
+        music.pause();
+        btn.innerHTML = "🎵 Putar Musik";
+    }
+}
+
+</script>
+
+</body>
+</html>
+shape-of-my-heart.mp3
